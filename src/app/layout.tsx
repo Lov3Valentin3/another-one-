@@ -1,74 +1,34 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
-import "./globals.css";
+import type { Metadata } from 'next';
+import './globals.css';
 export const metadata: Metadata = {
-  title: "Elf Pen Pal — Magical Christmas Letters from the North Pole",
-  description:
-    "Your child can have an ongoing pen-pal friendship with a real elf from the North Pole! Write letters, receive videos, earn certificates, and play Christmas games. The most magical Christmas experience for kids ages 3–12.",
-  keywords: [
-    "Elf Pen Pal",
-    "Letters from the North Pole",
-    "Santa Letters",
-    "Christmas App for Kids",
-    "Elf Friend",
-    "Santa Pen Pal",
-    "Christmas Magic",
-    "North Pole Letters",
-    "Elf Mail",
-    "Santa's Workshop",
-    "Christmas Games for Kids",
-    "Pen Pal for Children",
-  ],
+  title: 'North Pole Pen Pals - Magical Letters from Santa\'s Workshop',
+  description: 'A magical Christmas pen pal app for kids where children exchange letters with friendly elves at the North Pole. Personalized interactions, games, certificates, and unforgettable memories.',
+  keywords: ['elf pen pal', 'letters from north pole', 'santa letters', 'christmas app for kids', 'elf friend', 'santa pen pal', 'christmas magic', 'north pole letters'],
   openGraph: {
-    title: "Elf Pen Pal — Magical Christmas Letters from the North Pole",
-    description:
-      "Give your child the most magical Christmas experience — a pen-pal friendship with a real elf from the North Pole! Letters, videos, games, and certificates.",
-    type: "website",
-    locale: "en_US",
-    siteName: "Elf Pen Pal",
+    title: 'North Pole Pen Pals - Magical Letters from Santa\'s Workshop',
+    description: 'A magical Christmas pen pal app for kids where children exchange letters with friendly elves at the North Pole.',
+    type: 'website',
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Elf Pen Pal — Magical Christmas Letters from the North Pole",
-    description:
-      "Give your child the most magical Christmas experience — a pen-pal friendship with a real elf from the North Pole!",
-  },
-  robots: {
-    index: true,
-    follow: true,
+    card: 'summary_large_image',
+    title: 'North Pole Pen Pals',
+    description: 'A magical Christmas pen pal app for kids',
   },
 };
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "SoftwareApplication",
-              name: "Elf Pen Pal",
-              applicationCategory: "Entertainment",
-              operatingSystem: "Web, iOS, Android",
-              description:
-                "Magical Christmas pen pal app for kids. Write letters to elves from the North Pole, receive videos, earn certificates, and play Christmas games.",
-              offers: {
-                "@type": "AggregateOffer",
-                lowPrice: "0",
-                highPrice: "99.99",
-                priceCurrency: "USD",
-              },
-              audience: {
-                "@type": "PeopleAudience",
-                suggestedMinAge: "3",
-                suggestedMaxAge: "12",
-              },
-            }),
-          }}
-        />
+        <meta name="theme-color" content="#DC2626" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
       </head>
-      <body className="bg-north-pole min-h-screen text-white antialiased">
+      <body className="bg-gradient-to-b from-blue-100 via-white to-red-50">
+        <div id="snowflakes"></div>
         {children}
       </body>
     </html>
